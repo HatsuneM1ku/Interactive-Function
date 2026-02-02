@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Switch Background</title>
+    <style>
+        body {
+            background-color: white;
+            transition: background-color 0.2s ease;
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        body.gray {
+            background-color: gray;
+        }
+
+        button {
+            padding: 0;
+            border: none;
+            background: none;
+            cursor: pointer;
+        }
+
+        button img {
+            width: 100px;
+            height: auto;
+        }
+    </style>
+</head>
+
+<body>
+    <button id="toggleBtn">
+        <img src="image/light_on.png" alt="Switch Background">
+    </button>
+
+    <script>
+        const button = document.getElementById('toggleBtn');
+        const img = button.querySelector('img');
+
+        button.addEventListener('click', () => {
+            document.body.classList.toggle('gray');
+            
+            // Switch image
+            if (document.body.classList.contains('gray')) {
+                img.src = 'image/light_off.png';  // when gray background
+            } else {
+                img.src = 'image/light_on.png'; // when white background
+            }
+        });
+    </script>
+</body>
+
+</html>
